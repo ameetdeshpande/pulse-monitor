@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ─── Color Palette ─── */
+  --color-background: hsl(222 47% 6%);
+  --color-foreground: hsl(210 40% 96%);
+  --color-surface: hsl(222 47% 9%);
+  --color-surface-elevated: hsl(222 44% 12%);
+  --color-border: hsl(222 30% 18%);
+  --color-border-subtle: hsl(222 25% 14%);
+  --color-muted: hsl(215 20% 55%);
+
+  /* Accent: Indigo-Purple */
+  --color-accent: hsl(245 70% 65%);
+  --color-accent-hover: hsl(245 75% 72%);
+  --color-accent-muted: hsl(245 50% 20%);
+
+  /* Success: Teal-Cyan */
+  --color-success: hsl(172 66% 50%);
+  --color-success-muted: hsl(172 40% 15%);
+
+  /* Danger: Red-Orange */
+  --color-danger: hsl(0 72% 60%);
+  --color-danger-muted: hsl(0 50% 15%);
+
+  /* Warning: Yellow */
+  --color-warning: hsl(45 93% 58%);
+  --color-warning-muted: hsl(45 50% 15%);
+
+  /* Status Colors */
+  --color-healthy: hsl(172 66% 50%);
+  --color-degraded: hsl(45 93% 58%);
+  --color-down: hsl(0 72% 60%);
+
+  /* Glass */
+  --color-glass: hsl(222 47% 11% / 0.6);
+  --color-glass-border: hsl(222 30% 25% / 0.4);
+
+  /* ─── Typography ─── */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* ─── Keyframes ─── */
+  --animate-pulse-ring: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-slide-up: slide-up 0.4s ease-out;
+  --animate-statusPulse: statusPulse 2s ease-in-out infinite;
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 0.4;
+    }
+    100% {
+      transform: scale(0.8);
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes statusPulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.4;
+    }
+    50% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+}
+
+/* ─── Base Styles ─── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(222 30% 20%) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: hsl(222 30% 20%);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: hsl(222 30% 30%);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Glass Card ─── */
+.glass-card {
+  background: var(--color-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 16px;
+}
+
+.glass-card-sm {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 12px;
+}
+
+/* ─── Gradient Utilities ─── */
+.gradient-accent {
+  background: linear-gradient(135deg, hsl(245 70% 65%), hsl(280 70% 60%));
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, hsl(172 66% 50%), hsl(190 70% 55%));
+}
+
+.gradient-danger {
+  background: linear-gradient(135deg, hsl(0 72% 60%), hsl(20 80% 55%));
+}
+
+.gradient-text-accent {
+  background: linear-gradient(135deg, hsl(245 70% 65%), hsl(280 70% 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Shimmer Effect ─── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(222 47% 11%) 25%,
+    hsl(222 44% 16%) 50%,
+    hsl(222 47% 11%) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ─── Status Indicator ─── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.status-dot-healthy {
+  background: var(--color-healthy);
+}
+
+.status-dot-healthy::after {
+  background: hsl(172 66% 50% / 0.3);
+}
+
+.status-dot-degraded {
+  background: var(--color-degraded);
+}
+
+.status-dot-degraded::after {
+  background: hsl(45 93% 58% / 0.3);
+}
+
+.status-dot-down {
+  background: var(--color-down);
+}
+
+.status-dot-down::after {
+  background: hsl(0 72% 60% / 0.3);
+}
+
+/* ─── Noise Texture Overlay ─── */
+.noise-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  opacity: 0.015;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 9999;
+}
+
+/* ─── Sidebar Glow ─── */
+.sidebar-glow {
+  box-shadow:
+    1px 0 0 0 var(--color-glass-border),
+    4px 0 24px -4px hsl(245 70% 65% / 0.08);
+}
+
+/* ─── Focus Ring ─── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

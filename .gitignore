@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment
+.env
+.env.local
+.env.production
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+
+# Secrets
+*.pem
+*.key
+.htpasswd*
+
+# Geo cache (generated at runtime)
+geo-cache.json
+geo-data.json
+
+# Logs
+*.log
